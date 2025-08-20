@@ -1,3 +1,81 @@
+## Udemy-like Platform (Monorepo)
+
+### Tech Stack
+
+- Frontend: React + Vite + Tailwind CSS
+- Backend: Node.js + Express
+- Database: MongoDB (Mongoose)
+- Auth: JWT (bcrypt password hashing)
+- Payments: Stripe or Razorpay
+- Storage: AWS S3 presigned uploads
+
+### Project Structure
+
+```
+backend/
+  src/
+    config/
+    controllers/
+    middleware/
+    models/
+    routes/
+    server.js
+  .env.example
+  package.json
+frontend/
+  src/
+    components/
+    pages/
+    lib/
+  .env.example
+  index.html
+  package.json
+```
+
+### Getting Started (Local)
+
+1) Backend
+
+```
+cd backend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+2) Frontend
+
+```
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+### Deployment
+
+- Backend: Deploy to Render/AWS/GCP. Set envs from `backend/.env.example`.
+- Frontend: Deploy to Vercel/Netlify. Set `VITE_API_URL` to backend public URL.
+- HTTPS: Use platform-managed TLS (Render/Vercel) or configure ALB/CloudFront.
+
+#### Docker
+
+Backend:
+
+```
+cd backend
+docker build -t ulearn-backend .
+docker run -p 5000:5000 --env-file .env ulearn-backend
+```
+
+Frontend:
+
+```
+cd frontend
+docker build -t ulearn-frontend .
+docker run -p 8080:80 ulearn-frontend
+```
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
